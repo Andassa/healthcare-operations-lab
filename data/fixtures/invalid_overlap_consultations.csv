@@ -1,0 +1,4 @@
+consultation_id,appointment_id,patient_id,center_id,service_id,resource_id,is_walk_in,arrival_datetime,registration_datetime,consult_start_datetime,consult_end_datetime,departure_datetime,duration_minutes,status
+CONOVL001,,PAT000001,CTR01,MG,RES0001,True,2024-01-02 09:00:00,2024-01-02 09:05:00,2024-01-02 09:10:00,2024-01-02 09:40:00,2024-01-02 09:45:00,30,completed
+CONOVL002,,PAT000002,CTR01,MG,RES0001,True,2024-01-02 09:15:00,2024-01-02 09:20:00,2024-01-02 09:20:00,2024-01-02 09:50:00,2024-01-02 09:55:00,30,completed
+CONOVL003,,PAT000001,CTR01,MG,RES0002,True,2024-01-02 09:25:00,2024-01-02 09:30:00,2024-01-02 09:30:00,2024-01-02 10:00:00,2024-01-02 10:05:00,30,completed

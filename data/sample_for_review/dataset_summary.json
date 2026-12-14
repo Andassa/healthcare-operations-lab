@@ -1,0 +1,25 @@
+{
+  "profile": "full",
+  "seed": 42,
+  "period": {
+    "start": "2024-01-01",
+    "end": "2025-12-28",
+    "n_days": 728
+  },
+  "volumes": {
+    "centers": 9,
+    "services": 6,
+    "patients": 10000,
+    "resources": 54,
+    "medications": 100,
+    "appointments": 20000,
+    "consultations": 49996,
+    "waiting_events": 49996,
+    "prescriptions": 99936,
+    "dispensing": 99936,
+    "inventory_movements": 135772,
+    "resource_capacity": 28080,
+    "theoretical_demand": 93600
+  },
+  "generated_at": "2026-12-14T21:54:08+00:00"
+}

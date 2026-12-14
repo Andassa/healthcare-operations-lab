@@ -1,0 +1,54 @@
+{
+  "centers": {
+    "full_rows": 9,
+    "sample_rows": 9
+  },
+  "services": {
+    "full_rows": 6,
+    "sample_rows": 6
+  },
+  "medications": {
+    "full_rows": 100,
+    "sample_rows": 30
+  },
+  "resources": {
+    "full_rows": 54,
+    "sample_rows": 30
+  },
+  "patients": {
+    "full_rows": 10000,
+    "sample_rows": 100
+  },
+  "appointments": {
+    "full_rows": 20000,
+    "sample_rows": 150
+  },
+  "consultations": {
+    "full_rows": 49996,
+    "sample_rows": 150
+  },
+  "waiting_events": {
+    "full_rows": 49996,
+    "sample_rows": 150
+  },
+  "prescriptions": {
+    "full_rows": 99936,
+    "sample_rows": 200
+  },
+  "dispensing": {
+    "full_rows": 99936,
+    "sample_rows": 200
+  },
+  "inventory_movements": {
+    "full_rows": 135772,
+    "sample_rows": 200
+  },
+  "resource_capacity": {
+    "full_rows": 28080,
+    "sample_rows": 100
+  },
+  "theoretical_demand": {
+    "full_rows": 93600,
+    "sample_rows": 100
+  }
+}

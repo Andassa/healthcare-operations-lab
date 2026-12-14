@@ -1,0 +1,3 @@
+consultation_id,appointment_id,patient_id,center_id,service_id,resource_id,is_walk_in,arrival_datetime,registration_datetime,consult_start_datetime,consult_end_datetime,departure_datetime,duration_minutes,status
+CONBAD001,APTBAD001,PAT000001,CTR99,MG,RES0001,False,2024-01-02 10:00:00,2024-01-02 09:50:00,2024-01-02 10:05:00,2024-01-02 10:00:00,2024-01-02 10:20:00,-5,completed
+CONBAD001,APTBAD002,PAT000002,CTR01,MG,RES0001,False,2024-01-02 11:00:00,2024-01-02 11:05:00,2024-01-02 11:10:00,2024-01-02 11:30:00,2024-01-02 11:35:00,20,completed

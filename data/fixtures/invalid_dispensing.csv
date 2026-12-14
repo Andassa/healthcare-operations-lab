@@ -1,0 +1,3 @@
+dispensing_id,prescription_id,consultation_id,center_id,medication_id,dispensing_datetime,qty_requested,qty_dispensed,stock_before,stock_after,is_partial,is_stockout
+DSPBAD001,RXMISSING,CON000001,CTR01,MED001,2024-01-02 12:00:00,10,15,20,5,False,False
+DSPBAD001,RX0001,CON000001,CTR01,MED001,2024-01-02 12:05:00,5,-1,10,11,False,False
