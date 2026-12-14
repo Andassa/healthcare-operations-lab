@@ -1,0 +1,68 @@
+{
+    'n_checks': 10,
+    'n_passed': 1,
+    'n_failed': 9,
+    'n_anomalies': 9,
+    'checks': [
+        {
+            'name': 'unique_appointments.appointment_id',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': '1 duplicate identifiers'
+        },
+        {
+            'name': 'unique_consultations.consultation_id',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': '1 duplicate identifiers'
+        },
+        {
+            'name': 'unique_dispensing.dispensing_id',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': '1 duplicate identifiers'
+        },
+        {
+            'name': 'nonneg_consultations.duration_minutes',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': 'negative values'
+        },
+        {
+            'name': 'nonneg_dispensing.qty_dispensed',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': 'negative values'
+        },
+        {
+            'name': 'nonneg_dispensing.qty_requested',
+            'passed': True,
+            'n_anomalies': 0,
+            'details': 'negative values'
+        },
+        {
+            'name': 'consultation_chronology',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': 'timeline violations'
+        },
+        {
+            'name': 'no_consult_for_cancelled_or_noshow',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': 'cancelled/no-show appointments linked to consultations'
+        },
+        {
+            'name': 'honored_appointments_exist',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': '0 honored appointments; 0 linked'
+        },
+        {
+            'name': 'dispensed_le_requested',
+            'passed': False,
+            'n_anomalies': 1,
+            'details': 'dispensed quantity exceeds requested quantity'
+        }
+    ]
+}

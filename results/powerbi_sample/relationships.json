@@ -1,0 +1,60 @@
+{
+  "note": "Import CSV files from results/powerbi into Power BI Desktop.",
+  "relationships": [
+    {
+      "from": "fact_consultation.date_key",
+      "to": "dim_date.date_key",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_consultation.center_id",
+      "to": "dim_center.center_id",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_consultation.service_id",
+      "to": "dim_service.service_id",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_consultation.resource_id",
+      "to": "dim_resource.resource_id",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_appointment.date_key",
+      "to": "dim_date.date_key",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_waiting_time.date_key",
+      "to": "dim_date.date_key",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_prescription.medication_id",
+      "to": "dim_medication.medication_id",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_dispensing.medication_id",
+      "to": "dim_medication.medication_id",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    },
+    {
+      "from": "fact_resource_capacity.resource_id",
+      "to": "dim_resource.resource_id",
+      "cardinality": "many-to-one",
+      "cross_filter": "single"
+    }
+  ],
+  "warning": "Do not create fact-to-fact relationships that multiply rows. Prefer shared dimensions and measures."
+}

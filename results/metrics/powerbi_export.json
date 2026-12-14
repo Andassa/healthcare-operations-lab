@@ -1,0 +1,19 @@
+{
+  "copied_csv": [
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_resource.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_service.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_time.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_center.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_appointment.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_date.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_prescription.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_resource_capacity.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_waiting_time.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_dispensing.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_medication.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_consultation.csv",
+    "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_inventory_movement.csv"
+  ],
+  "destination": "/Users/pcco054/healthcare-operations-lab/results/powerbi",
+  "n_files": 13
+}

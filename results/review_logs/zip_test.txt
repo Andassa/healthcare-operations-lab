@@ -1,0 +1,5 @@
+    testing: healthcare-operations-lab/sql/transformations/   OK
+    testing: healthcare-operations-lab/sql/transformations/etl_notes.md   OK
+    testing: healthcare-operations-lab/sql/schema/   OK
+    testing: healthcare-operations-lab/sql/schema/star_schema.sql   OK
+No errors detected in compressed data of healthcare-operations-lab-review-v2.zip.

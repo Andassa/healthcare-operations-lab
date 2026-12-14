@@ -1,0 +1,7 @@
+service_id,service_name,is_clinical
+ACC,Accueil,False
+MG,Médecine générale,True
+SPE,Consultation spécialisée,True
+INF,Soins infirmiers,True
+PHAR,Pharmacie,False
+LAB,Laboratoire,True

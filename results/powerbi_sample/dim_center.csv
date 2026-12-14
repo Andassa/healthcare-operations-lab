@@ -1,0 +1,10 @@
+center_id,center_name,region,size_class,capacity_factor,open_hour,close_hour
+CTR01,Dispensary Center 01,Region-1,small,0.7,8,17
+CTR02,Dispensary Center 02,Region-2,medium,1.0,8,17
+CTR03,Dispensary Center 03,Region-3,large,1.4,8,17
+CTR04,Dispensary Center 04,Region-1,small,0.7,8,17
+CTR05,Dispensary Center 05,Region-2,medium,1.0,8,17
+CTR06,Dispensary Center 06,Region-3,large,1.4,8,17
+CTR07,Dispensary Center 07,Region-1,small,0.7,8,17
+CTR08,Dispensary Center 08,Region-2,medium,1.0,8,17
+CTR09,Dispensary Center 09,Region-3,large,1.4,8,17

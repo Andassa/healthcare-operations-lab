@@ -1,0 +1,17 @@
+indicator,value,unit,definition,numerator,denominator
+n_consultations,49996.0,count,Completed consultations,,
+n_waiting_passages,49996.0,count,Waiting passages,,
+n_appointments,20000.0,count,Appointments,,
+cancellation_rate,0.0995,ratio,cancelled / appointments,1990.0,20000.0
+no_show_rate,0.0819,ratio,no_show / appointments,1638.0,20000.0
+waiting_mean_minutes,7.951436114889191,minutes,Mean wait,,
+waiting_median_minutes,0.0,minutes,Median wait,,
+waiting_p95_minutes,30.0,minutes,P95 wait,,
+consultation_mean_duration,17.532822625810066,minutes,Mean duration,,
+slot_utilisation_rate,0.023465186574942672,ratio,appointments occupying slots / available slots,18010.0,767520.0
+resource_utilisation_rate,0.05710411455076089,ratio,consultation minutes / capacity minutes,876571.0,15350400.0
+qty_prescribed_total,212301.0,units,Total prescribed,,
+qty_dispensed_total,207758.0,units,Total dispensed,,
+pharmacy_demand_satisfaction_rate,0.9786011370648278,ratio,dispensed / requested,207758.0,212301.0
+stockout_frequency,0.022954691002241435,ratio,stockout dispensing lines / dispensing lines,2294.0,99936.0
+waiting_mean_weighted_by_center,7.951436114889191,minutes,Center-weighted mean waiting time,,

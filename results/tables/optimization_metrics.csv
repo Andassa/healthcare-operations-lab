@@ -1,0 +1,12 @@
+instance,n_demands,n_slots,method,n_assigned,n_unassigned,total_cost,mean_delay,feasible,status,solve_seconds,objective_bound,optimality_gap,is_proven_optimal
+small,4,4,greedy,3,1,1001,0.0,True,GREEDY,6.799999391660094e-05,,,False
+small,4,4,cpsat,4,0,62,15.5,True,OPTIMAL,0.05728179099969566,62.0,0.0,True
+small,4,4,exhaustive,4,0,62,15.5,True,EXHAUSTIVE,0.00023091601906344295,62.0,0.0,True
+medium,40,48,greedy,35,5,5489,13.342857142857143,True,GREEDY,0.0019475420122034848,,,False
+medium,40,48,cpsat,35,5,5474,12.914285714285715,True,OPTIMAL,0.02535741700557992,5474.0,0.0,True
+large,120,160,greedy,105,15,16450,13.066666666666666,True,GREEDY,0.0350444579962641,,,False
+large,120,160,cpsat,106,14,15461,13.037735849056604,True,OPTIMAL,0.32517033303156495,15461.0,0.0,True
+saturated,8,4,greedy,4,4,4182,45.0,True,GREEDY,8.179194992408156e-05,,,False
+saturated,8,4,cpsat,4,4,4182,45.0,True,OPTIMAL,0.003169375006109476,4182.0,0.0,True
+incompatible,5,4,greedy,4,1,1122,30.0,True,GREEDY,4.33750101365149e-05,,,False
+incompatible,5,4,cpsat,4,1,1122,30.0,True,OPTIMAL,0.002925874956417829,1122.0,0.0,True

@@ -1,0 +1,175 @@
+{
+  "replications": 30,
+  "common_random_numbers": true,
+  "scenarios": [
+    "A_baseline",
+    "B_peak_capacity",
+    "C_redistributed_slots"
+  ],
+  "assumptions": {
+    "arrivals": "pre-generated walk-in NHPP thinning and appointment roster; scenario C shifts appointment arrival times only",
+    "service": "exponential service and registration times (pre-generated per replication)",
+    "patience": "pre-generated patience; abandonment if queue wait exceeds patience",
+    "horizon": "terminating daily simulation with post-close drain; conservation checked per replication",
+    "crn": "A/B/C share identical pre-generated populations per replication when enabled",
+    "capacity": "individual practitioners share one consultation queue; peak extra may start new consultations only within [9h, 11h); consultations started before 11h may finish after 11h with explicit overtime",
+    "staffing": "planned staff hours = base_practitioners \u00d7 9h + peak_extra \u00d7 2h; utilisation_scheduled = busy_within_schedule / planned_staff_minutes",
+    "little_law": "not applied globally because the day is terminating and not steady-state"
+  },
+  "metrics": [
+    {
+      "scenario": "A_baseline",
+      "n_replications": 30,
+      "n_practitioners_base": 2,
+      "peak_extra_practitioners": 0,
+      "planned_staff_hours": 18.0,
+      "waiting_mean": 10.287754468641651,
+      "waiting_median": 3.3054153590249484,
+      "waiting_p95": 40.80987313969913,
+      "waiting_mean_ci95_low": 8.535997339583158,
+      "waiting_mean_ci95_high": 12.039511597700145,
+      "n_treated_mean": 44.46666666666667,
+      "n_treated_std": 4.911164854684177,
+      "n_arrivals_mean": 56.3,
+      "overtime_mean": 39.94109934974722,
+      "overtime_staff_hours_mean": 0.6656849891624537,
+      "n_abandoned_mean": 11.833333333333334,
+      "n_present_at_close_mean": 1.9,
+      "n_present_at_sim_end_mean": 0.0,
+      "utilisation_scheduled_mean": 0.7219702619534181,
+      "n_extra_starts_after_peak_total": 0
+    },
+    {
+      "scenario": "B_peak_capacity",
+      "n_replications": 30,
+      "n_practitioners_base": 2,
+      "peak_extra_practitioners": 1,
+      "planned_staff_hours": 20.0,
+      "waiting_mean": 7.332076008107003,
+      "waiting_median": 0.10185937939147038,
+      "waiting_p95": 36.31401654396064,
+      "waiting_mean_ci95_low": 5.683042499553894,
+      "waiting_mean_ci95_high": 8.981109516660112,
+      "n_treated_mean": 47.63333333333333,
+      "n_treated_std": 5.352945262984271,
+      "n_arrivals_mean": 56.3,
+      "overtime_mean": 40.001366382864354,
+      "overtime_staff_hours_mean": 0.9920898217962296,
+      "n_abandoned_mean": 8.666666666666666,
+      "n_present_at_close_mean": 1.9,
+      "n_present_at_sim_end_mean": 0.0,
+      "utilisation_scheduled_mean": 0.6856212671929859,
+      "n_extra_starts_after_peak_total": 0
+    },
+    {
+      "scenario": "C_redistributed_slots",
+      "n_replications": 30,
+      "n_practitioners_base": 2,
+      "peak_extra_practitioners": 0,
+      "planned_staff_hours": 18.0,
+      "waiting_mean": 13.228237309787296,
+      "waiting_median": 5.576781023397103,
+      "waiting_p95": 48.57140640567462,
+      "waiting_mean_ci95_low": 10.657663226089541,
+      "waiting_mean_ci95_high": 15.798811393485051,
+      "n_treated_mean": 42.0,
+      "n_treated_std": 5.8427674123212165,
+      "n_arrivals_mean": 56.3,
+      "overtime_mean": 32.74648478253717,
+      "overtime_staff_hours_mean": 0.5457747463756195,
+      "n_abandoned_mean": 14.3,
+      "n_present_at_close_mean": 1.5666666666666667,
+      "n_present_at_sim_end_mean": 0.0,
+      "utilisation_scheduled_mean": 0.6754207951083048,
+      "n_extra_starts_after_peak_total": 0
+    }
+  ],
+  "paired_comparisons": {
+    "B_minus_A": {
+      "n_pairs": 30,
+      "waiting_mean": {
+        "mean_diff": -2.955678460534648,
+        "ci95_low": -4.138975364153315,
+        "ci95_high": -1.7723815569159809
+      },
+      "n_treated": {
+        "mean_diff": 3.1666666666666665,
+        "ci95_low": 2.493796844509005,
+        "ci95_high": 3.839536488824328
+      },
+      "n_arrivals": {
+        "mean_diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "overtime_minutes": {
+        "mean_diff": 0.06026703311712254,
+        "ci95_low": -0.06299288945740977,
+        "ci95_high": 0.18352695569165486
+      },
+      "n_abandoned": {
+        "mean_diff": -3.1666666666666665,
+        "ci95_low": -3.839536488824328,
+        "ci95_high": -2.493796844509005
+      },
+      "utilisation_open": {
+        "mean_diff": -0.03634899476043219,
+        "ci95_low": -0.04747981193864298,
+        "ci95_high": -0.025218177582221404
+      },
+      "overtime_staff_minutes": {
+        "mean_diff": 19.584289958026563,
+        "ci95_low": 8.798187162012772,
+        "ci95_high": 30.370392754040353
+      },
+      "planned_staff_hours": {
+        "mean_diff": 2.0,
+        "ci95_low": 2.0,
+        "ci95_high": 2.0
+      }
+    },
+    "C_minus_A": {
+      "n_pairs": 30,
+      "waiting_mean": {
+        "mean_diff": 2.9404828411456445,
+        "ci95_low": 0.9960495434380263,
+        "ci95_high": 4.884916138853263
+      },
+      "n_treated": {
+        "mean_diff": -2.466666666666667,
+        "ci95_low": -3.5964299348212236,
+        "ci95_high": -1.3369033985121097
+      },
+      "n_arrivals": {
+        "mean_diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "overtime_minutes": {
+        "mean_diff": -7.194614567210044,
+        "ci95_low": -17.15248312277894,
+        "ci95_high": 2.763253988358853
+      },
+      "n_abandoned": {
+        "mean_diff": 2.466666666666667,
+        "ci95_low": 1.3369033985121097,
+        "ci95_high": 3.5964299348212236
+      },
+      "utilisation_open": {
+        "mean_diff": -0.04654946684511338,
+        "ci95_low": -0.07086828503433495,
+        "ci95_high": -0.0222306486558918
+      },
+      "overtime_staff_minutes": {
+        "mean_diff": -7.194614567210044,
+        "ci95_low": -17.15248312277894,
+        "ci95_high": 2.763253988358853
+      },
+      "planned_staff_hours": {
+        "mean_diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    }
+  }
+}

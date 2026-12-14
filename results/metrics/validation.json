@@ -1,0 +1,184 @@
+{
+  "n_checks": 29,
+  "n_passed": 29,
+  "n_failed": 0,
+  "n_anomalies": 0,
+  "critical_failed": [],
+  "critical_ok": true,
+  "checks": [
+    {
+      "name": "unique_centers.center_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_patients.patient_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_resources.resource_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_medications.medication_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_appointments.appointment_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_consultations.consultation_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_waiting_events.waiting_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_prescriptions.prescription_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_dispensing.dispensing_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "unique_inventory_movements.movement_id",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "0 duplicate identifiers"
+    },
+    {
+      "name": "fk_consultations_center",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "orphan consultation centers"
+    },
+    {
+      "name": "fk_appointments_resource",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "orphan appointment resources"
+    },
+    {
+      "name": "fk_dispensing_prescription",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "orphan dispensing rows"
+    },
+    {
+      "name": "nonneg_waiting_events.waiting_minutes",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "negative values"
+    },
+    {
+      "name": "nonneg_consultations.duration_minutes",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "negative values"
+    },
+    {
+      "name": "nonneg_prescriptions.qty_prescribed",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "negative values"
+    },
+    {
+      "name": "nonneg_dispensing.qty_dispensed",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "negative values"
+    },
+    {
+      "name": "nonneg_dispensing.qty_requested",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "negative values"
+    },
+    {
+      "name": "consultation_chronology",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "timeline violations"
+    },
+    {
+      "name": "waiting_chronology",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "waiting timeline violations"
+    },
+    {
+      "name": "no_consult_for_cancelled_or_noshow",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "cancelled/no-show appointments linked to consultations"
+    },
+    {
+      "name": "honored_appointments_exist",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "16372 honored appointments; 16368 linked"
+    },
+    {
+      "name": "appointment_resource_overlap",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "overlapping appointments on the same resource"
+    },
+    {
+      "name": "resource_consultation_overlap",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "overlapping consultations on the same resource"
+    },
+    {
+      "name": "patient_consultation_overlap",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "overlapping consultations for the same patient"
+    },
+    {
+      "name": "dispensed_le_requested",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "dispensed quantity exceeds requested quantity"
+    },
+    {
+      "name": "dispensing_stock_feasibility",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "dispensing exceeds stock_before or stock_after inconsistent"
+    },
+    {
+      "name": "stock_conservation",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "stock_after inconsistent with movement quantities"
+    },
+    {
+      "name": "stock_non_negative",
+      "passed": true,
+      "n_anomalies": 0,
+      "details": "negative stock_after values"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "reference_checks": {
+    "total_X": 360.0,
+    "total_Y": 195.0,
+    "total_Z": 65.0,
+    "total_A": 185.0,
+    "total_B": 200.0,
+    "total_C": 235.0,
+    "grand_total": 620.0,
+    "january_cells": {
+      "X_A": 120.0,
+      "X_B": 80.0,
+      "X_C": 160.0,
+      "Y_A": 45.0,
+      "Y_B": 90.0,
+      "Y_C": 60.0,
+      "Z_A": 20.0,
+      "Z_B": 30.0,
+      "Z_C": 15.0
+    },
+    "cells_match": true,
+    "expected": {
+      "total_X": 360,
+      "total_Y": 195,
+      "total_Z": 65,
+      "total_A": 185,
+      "total_B": 200,
+      "total_C": 235,
+      "grand_total": 620
+    },
+    "passed": true
+  },
+  "reference_sql_checks": {
+    "passed": true,
+    "totals": {
+      "total_X": 360.0,
+      "total_Y": 195.0,
+      "total_Z": 65.0,
+      "grand_total_january": 620.0,
+      "grand_total_all_periods": 1860.0
+    },
+    "expected": {
+      "total_X": 360.0,
+      "total_Y": 195.0,
+      "total_Z": 65.0,
+      "grand_total_january": 620.0,
+      "grand_total_all_periods": 1860.0
+    },
+    "n_cube_rows": 64,
+    "keys_ok": true
+  },
+  "pandas_verification": {
+    "compared": true,
+    "n_detail_keys_compared": 19593,
+    "n_detail_only_pandas": 0,
+    "n_detail_only_sql": 0,
+    "max_abs_diff_detail": 0.0,
+    "max_abs_diff_medication_totals": 0.0,
+    "n_med_keys_compared": 100
+  },
+  "waiting_weighted_comparison": {
+    "compared": true,
+    "examples": [
+      {
+        "year": 2024,
+        "naive_mean_of_cell_means": 7.8631166243904715,
+        "sql_year_waiting_mean_weighted": 7.88669596484219,
+        "recomputed_weighted_from_detail_totals": 7.88669596484219,
+        "abs_diff_naive_vs_sql_year": 0.023579340451718167,
+        "abs_diff_recomputed_vs_sql_year": 0.0
+      },
+      {
+        "year": 2025,
+        "naive_mean_of_cell_means": 7.960812549290703,
+        "sql_year_waiting_mean_weighted": 8.01634222542658,
+        "recomputed_weighted_from_detail_totals": 8.01634222542658,
+        "abs_diff_naive_vs_sql_year": 0.055529676135877004,
+        "abs_diff_recomputed_vs_sql_year": 0.0
+      }
+    ],
+    "note": "Coarser weighted mean must use sum(minutes)/sum(n); do not average cell means."
+  },
+  "sql_pandas_max_abs_diff_med_totals": 0.0,
+  "n_cube_rows": 23243,
+  "n_slice_rows": 808,
+  "n_dice_rows": 823,
+  "n_rollup_rows": 35,
+  "n_drilldown_rows": 554,
+  "n_grouping_sets_rows": 46,
+  "operations_executed": [
+    "slice",
+    "dice",
+    "rollup",
+    "drilldown_year_quarter_month_day",
+    "pivot",
+    "GROUP BY CUBE (medication_id, center_id, period)",
+    "GROUPING",
+    "GROUPING_ID",
+    "ROLLUP",
+    "GROUPING SETS",
+    "weighted_waiting_mean"
+  ]
+}

@@ -1,0 +1,55 @@
+-- Power BI measures for Healthcare Operations Research Lab
+-- Import star-schema CSV files, create relationships as documented in relationships.md,
+-- then paste these measures into a measures table.
+-- Compare results with results/tables/healthcare_kpis.csv after filtering to the same period.
+
+N Consultations =
+DISTINCTCOUNT ( fact_consultation[consultation_id] )
+
+N Appointments =
+DISTINCTCOUNT ( fact_appointment[appointment_id] )
+
+Waiting Mean Minutes =
+AVERAGE ( fact_waiting_time[waiting_minutes] )
+
+Waiting P95 Minutes =
+PERCENTILE.INC ( fact_waiting_time[waiting_minutes], 0.95 )
+
+No Show Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_appointment ), fact_appointment[status] = "no_show" ),
+    COUNTROWS ( fact_appointment )
+)
+
+Resource Utilisation Rate =
+DIVIDE (
+    SUM ( fact_consultation[duration_minutes] ),
+    SUMX (
+        fact_resource_capacity,
+        fact_resource_capacity[available_slots] * fact_resource_capacity[slot_minutes]
+    )
+)
+
+Qty Prescribed =
+SUM ( fact_prescription[qty_prescribed] )
+
+Qty Dispensed =
+SUM ( fact_dispensing[qty_dispensed] )
+
+Demand Satisfaction Rate =
+DIVIDE (
+    SUM ( fact_dispensing[qty_dispensed] ),
+    SUM ( fact_dispensing[qty_requested] )
+)
+
+Consultations Previous Month =
+CALCULATE (
+    [N Consultations],
+    DATEADD ( dim_date[date_key], -1, MONTH )
+)
+
+Consultations MoM Variance =
+DIVIDE (
+    [N Consultations] - [Consultations Previous Month],
+    [Consultations Previous Month]
+)

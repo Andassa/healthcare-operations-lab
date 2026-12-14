@@ -1,0 +1,30 @@
+name,passed,n_anomalies,details
+unique_centers.center_id,True,0,0 duplicate identifiers
+unique_patients.patient_id,True,0,0 duplicate identifiers
+unique_resources.resource_id,True,0,0 duplicate identifiers
+unique_medications.medication_id,True,0,0 duplicate identifiers
+unique_appointments.appointment_id,True,0,0 duplicate identifiers
+unique_consultations.consultation_id,True,0,0 duplicate identifiers
+unique_waiting_events.waiting_id,True,0,0 duplicate identifiers
+unique_prescriptions.prescription_id,True,0,0 duplicate identifiers
+unique_dispensing.dispensing_id,True,0,0 duplicate identifiers
+unique_inventory_movements.movement_id,True,0,0 duplicate identifiers
+fk_consultations_center,True,0,orphan consultation centers
+fk_appointments_resource,True,0,orphan appointment resources
+fk_dispensing_prescription,True,0,orphan dispensing rows
+nonneg_waiting_events.waiting_minutes,True,0,negative values
+nonneg_consultations.duration_minutes,True,0,negative values
+nonneg_prescriptions.qty_prescribed,True,0,negative values
+nonneg_dispensing.qty_dispensed,True,0,negative values
+nonneg_dispensing.qty_requested,True,0,negative values
+consultation_chronology,True,0,timeline violations
+waiting_chronology,True,0,waiting timeline violations
+no_consult_for_cancelled_or_noshow,True,0,cancelled/no-show appointments linked to consultations
+honored_appointments_exist,True,0,16372 honored appointments; 16368 linked
+appointment_resource_overlap,True,0,overlapping appointments on the same resource
+resource_consultation_overlap,True,0,overlapping consultations on the same resource
+patient_consultation_overlap,True,0,overlapping consultations for the same patient
+dispensed_le_requested,True,0,dispensed quantity exceeds requested quantity
+dispensing_stock_feasibility,True,0,dispensing exceeds stock_before or stock_after inconsistent
+stock_conservation,True,0,stock_after inconsistent with movement quantities
+stock_non_negative,True,0,negative stock_after values

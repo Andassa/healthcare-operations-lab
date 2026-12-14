@@ -1,0 +1,1177 @@
+{
+  "generated_at": "2026-12-14T21:54:29.395971+00:00",
+  "profile": "full",
+  "seed": 42,
+  "python": "3.12.9 (main, Feb  4 2025, 14:38:38) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "dependency_versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "duckdb": "1.5.6",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "ortools": "9.15.6755",
+    "simpy": "4.1.2",
+    "matplotlib": "3.11.2",
+    "plotly": "6.9.0",
+    "streamlit": "1.68.0"
+  },
+  "config": {
+    "project": {
+      "name": "healthcare-operations-lab",
+      "seed": 42,
+      "profile": "full",
+      "timezone": "Indian/Antananarivo"
+    },
+    "paths": {
+      "data_dir": "data/synthetic",
+      "fixtures_dir": "data/fixtures",
+      "warehouse_dir": "results/warehouse",
+      "results_dir": "results",
+      "powerbi_export_dir": "results/powerbi"
+    },
+    "period": {
+      "start_date": "2024-01-01",
+      "end_date": "2025-12-28"
+    },
+    "volumes": {
+      "n_centers": 9,
+      "n_patients": 10000,
+      "n_medications": 100,
+      "n_resources_per_center": 6,
+      "target_consultations": 50000,
+      "target_appointments": 20000,
+      "target_prescription_lines": 100000,
+      "history_weeks": 104
+    },
+    "generation": {
+      "appointment_honor_rate": 0.82,
+      "appointment_cancel_rate": 0.1,
+      "walk_in_share": 0.35,
+      "stockout_medication_share": 0.08,
+      "weekend_activity_factor": 0.15
+    },
+    "forecasting": {
+      "train_ratio": 0.7,
+      "validation_ratio": 0.15,
+      "test_ratio": 0.15,
+      "moving_average_window": 4,
+      "ses_alpha": 0.3,
+      "holt_alpha": 0.3,
+      "holt_beta": 0.1,
+      "safety_stock_z": 1.65,
+      "lead_time_weeks": 2,
+      "horizon_weeks": 8
+    },
+    "optimization": {
+      "n_demands_small": 4,
+      "n_slots_small": 4,
+      "n_demands_medium": 40,
+      "n_slots_medium": 48,
+      "n_demands_large": 120,
+      "n_slots_large": 160,
+      "solver_time_limit_seconds": 30
+    },
+    "simulation": {
+      "replications_quick": 5,
+      "replications_full": 30,
+      "day_open_hour": 8,
+      "day_close_hour": 17,
+      "base_arrival_rate_per_hour": 6.0,
+      "mean_service_minutes": 18.0,
+      "mean_registration_minutes": 4.0,
+      "common_random_numbers": true
+    },
+    "recommendations": {
+      "waiting_p95_threshold_minutes": 45.0,
+      "waiting_mean_threshold_minutes": 25.0,
+      "stockout_risk_days": 14,
+      "appointment_concentration_threshold": 0.35
+    },
+    "reporting": {
+      "figure_dpi": 200,
+      "figure_format": [
+        "svg",
+        "pdf",
+        "png"
+      ],
+      "font_family": "Times New Roman"
+    }
+  },
+  "commands": [
+    "uv sync --all-extras",
+    "uv run healthcare-lab run-all --profile full",
+    "uv run pytest",
+    "uv run streamlit run dashboard/app.py"
+  ],
+  "artefacts": {
+    "figures": "results/figures/",
+    "tables": "results/tables/",
+    "metrics": "results/metrics/",
+    "warehouse": "results/warehouse/",
+    "powerbi": "results/powerbi/"
+  },
+  "extras": {
+    "validation": {
+      "n_checks": 29,
+      "n_passed": 29,
+      "n_failed": 0,
+      "n_anomalies": 0,
+      "critical_failed": [],
+      "critical_ok": true,
+      "checks": [
+        {
+          "name": "unique_centers.center_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_patients.patient_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_resources.resource_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_medications.medication_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_appointments.appointment_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_consultations.consultation_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_waiting_events.waiting_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_prescriptions.prescription_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_dispensing.dispensing_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "unique_inventory_movements.movement_id",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "0 duplicate identifiers"
+        },
+        {
+          "name": "fk_consultations_center",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "orphan consultation centers"
+        },
+        {
+          "name": "fk_appointments_resource",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "orphan appointment resources"
+        },
+        {
+          "name": "fk_dispensing_prescription",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "orphan dispensing rows"
+        },
+        {
+          "name": "nonneg_waiting_events.waiting_minutes",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "negative values"
+        },
+        {
+          "name": "nonneg_consultations.duration_minutes",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "negative values"
+        },
+        {
+          "name": "nonneg_prescriptions.qty_prescribed",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "negative values"
+        },
+        {
+          "name": "nonneg_dispensing.qty_dispensed",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "negative values"
+        },
+        {
+          "name": "nonneg_dispensing.qty_requested",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "negative values"
+        },
+        {
+          "name": "consultation_chronology",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "timeline violations"
+        },
+        {
+          "name": "waiting_chronology",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "waiting timeline violations"
+        },
+        {
+          "name": "no_consult_for_cancelled_or_noshow",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "cancelled/no-show appointments linked to consultations"
+        },
+        {
+          "name": "honored_appointments_exist",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "16372 honored appointments; 16368 linked"
+        },
+        {
+          "name": "appointment_resource_overlap",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "overlapping appointments on the same resource"
+        },
+        {
+          "name": "resource_consultation_overlap",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "overlapping consultations on the same resource"
+        },
+        {
+          "name": "patient_consultation_overlap",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "overlapping consultations for the same patient"
+        },
+        {
+          "name": "dispensed_le_requested",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "dispensed quantity exceeds requested quantity"
+        },
+        {
+          "name": "dispensing_stock_feasibility",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "dispensing exceeds stock_before or stock_after inconsistent"
+        },
+        {
+          "name": "stock_conservation",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "stock_after inconsistent with movement quantities"
+        },
+        {
+          "name": "stock_non_negative",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "negative stock_after values"
+        }
+      ]
+    },
+    "warehouse_counts": {
+      "dim_date": 728,
+      "dim_time": 24,
+      "dim_center": 9,
+      "dim_service": 6,
+      "dim_medication": 100,
+      "dim_resource": 54,
+      "fact_consultation": 49996,
+      "fact_appointment": 20000,
+      "fact_waiting_time": 49996,
+      "fact_prescription": 99936,
+      "fact_dispensing": 99936,
+      "fact_inventory_movement": 135772,
+      "fact_resource_capacity": 28080
+    },
+    "n_kpis": 16,
+    "forecast_summary": {
+      "n_series_evaluated": 80,
+      "models": [
+        "holt",
+        "moving_average",
+        "naive",
+        "ses"
+      ],
+      "aggregate_by_model": [
+        {
+          "model": "holt",
+          "mae_mean": 2.1192220896484373,
+          "rmse_mean": 2.9126032250241436,
+          "bias_mean": -0.4038884873071484,
+          "wape_mean_of_series": 1.3028660817322097,
+          "wape_global": 0.9595345860452775,
+          "n": 80
+        },
+        {
+          "model": "moving_average",
+          "mae_mean": 2.017578125,
+          "rmse_mean": 2.756053209749534,
+          "bias_mean": -0.37421875,
+          "wape_mean_of_series": 1.305666205932397,
+          "wape_global": 0.9135125574814291,
+          "n": 80
+        },
+        {
+          "model": "naive",
+          "mae_mean": 2.26328125,
+          "rmse_mean": 3.102113138961012,
+          "bias_mean": -0.38359375,
+          "wape_mean_of_series": 1.3317786559513372,
+          "wape_global": 1.0247612309869119,
+          "n": 80
+        },
+        {
+          "model": "ses",
+          "mae_mean": 1.961974798091152,
+          "rmse_mean": 2.663915604229775,
+          "bias_mean": -0.32311720992357673,
+          "wape_mean_of_series": 1.240382250146778,
+          "wape_global": 0.8883366613217809,
+          "n": 80
+        }
+      ],
+      "aggregate_by_profile_model": [
+        {
+          "demand_profile": "growing",
+          "model": "holt",
+          "mae_mean": 2.7565133121969065,
+          "rmse_mean": 3.381719849649265,
+          "bias_mean": 0.1056974288413939,
+          "wape_mean_of_series": 1.125027090119149,
+          "wape_global": 0.8209677703337218,
+          "n": 18
+        },
+        {
+          "demand_profile": "growing",
+          "model": "moving_average",
+          "mae_mean": 2.5503472222222223,
+          "rmse_mean": 3.1880731217706515,
+          "bias_mean": -0.1076388888888889,
+          "wape_mean_of_series": 1.0413152139386368,
+          "wape_global": 0.7595656670113754,
+          "n": 18
+        },
+        {
+          "demand_profile": "growing",
+          "model": "naive",
+          "mae_mean": 2.8090277777777777,
+          "rmse_mean": 3.5287998288786957,
+          "bias_mean": -0.6909722222222222,
+          "wape_mean_of_series": 0.9310202043040535,
+          "wape_global": 0.8366080661840745,
+          "n": 18
+        },
+        {
+          "demand_profile": "growing",
+          "model": "ses",
+          "mae_mean": 2.4423862102373883,
+          "rmse_mean": 3.0474523891428933,
+          "bias_mean": -0.20608175128256287,
+          "wape_mean_of_series": 0.948069315010498,
+          "wape_global": 0.7274118185608768,
+          "n": 18
+        },
+        {
+          "demand_profile": "intermittent",
+          "model": "holt",
+          "mae_mean": 1.2218332153077691,
+          "rmse_mean": 1.9655335082343188,
+          "bias_mean": -0.01650913984583482,
+          "wape_mean_of_series": 1.8786921806882004,
+          "wape_global": 1.4847593502474155,
+          "n": 18
+        },
+        {
+          "demand_profile": "intermittent",
+          "model": "moving_average",
+          "mae_mean": 1.2638888888888888,
+          "rmse_mean": 1.886791033864723,
+          "bias_mean": 0.052083333333333336,
+          "wape_mean_of_series": 2.188809950942304,
+          "wape_global": 1.5358649789029535,
+          "n": 18
+        },
+        {
+          "demand_profile": "intermittent",
+          "model": "naive",
+          "mae_mean": 1.2326388888888888,
+          "rmse_mean": 2.0780030310647897,
+          "bias_mean": 0.010416666666666666,
+          "wape_mean_of_series": 1.5985591206179444,
+          "wape_global": 1.4978902953586497,
+          "n": 18
+        },
+        {
+          "demand_profile": "intermittent",
+          "model": "ses",
+          "mae_mean": 1.1736477584001634,
+          "rmse_mean": 1.7797043952779867,
+          "bias_mean": -0.07892830152300462,
+          "wape_mean_of_series": 1.937909537174453,
+          "wape_global": 1.4262048709672872,
+          "n": 18
+        },
+        {
+          "demand_profile": "irregular",
+          "model": "holt",
+          "mae_mean": 2.811006053227784,
+          "rmse_mean": 4.013877206972373,
+          "bias_mean": -1.0634516314642868,
+          "wape_mean_of_series": 1.0413118962825871,
+          "wape_global": 0.9933371083798795,
+          "n": 18
+        },
+        {
+          "demand_profile": "irregular",
+          "model": "moving_average",
+          "mae_mean": 2.640625,
+          "rmse_mean": 3.8525294279490856,
+          "bias_mean": -1.21875,
+          "wape_mean_of_series": 0.9636370745507491,
+          "wape_global": 0.9331288343558283,
+          "n": 18
+        },
+        {
+          "demand_profile": "irregular",
+          "model": "naive",
+          "mae_mean": 3.1631944444444446,
+          "rmse_mean": 4.347445794077418,
+          "bias_mean": -0.9965277777777778,
+          "wape_mean_of_series": 1.155942771220549,
+          "wape_global": 1.1177914110429448,
+          "n": 18
+        },
+        {
+          "demand_profile": "irregular",
+          "model": "ses",
+          "mae_mean": 2.603406905040019,
+          "rmse_mean": 3.7391916578205886,
+          "bias_mean": -0.9204558076862068,
+          "wape_mean_of_series": 0.9686418224621965,
+          "wape_global": 0.9199769185908288,
+          "n": 18
+        },
+        {
+          "demand_profile": "seasonal",
+          "model": "holt",
+          "mae_mean": 1.6889688647620886,
+          "rmse_mean": 2.432354253873158,
+          "bias_mean": -0.7461666461702707,
+          "wape_mean_of_series": 1.2276161215845638,
+          "wape_global": 0.9570823566985169,
+          "n": 17
+        },
+        {
+          "demand_profile": "seasonal",
+          "model": "moving_average",
+          "mae_mean": 1.6323529411764706,
+          "rmse_mean": 2.2077056543271105,
+          "bias_mean": -0.22058823529411764,
+          "wape_mean_of_series": 1.1220794973030286,
+          "wape_global": 0.925,
+          "n": 17
+        },
+        {
+          "demand_profile": "seasonal",
+          "model": "naive",
+          "mae_mean": 1.8308823529411764,
+          "rmse_mean": 2.585091763929416,
+          "bias_mean": -0.35294117647058826,
+          "wape_mean_of_series": 1.5720341500750274,
+          "wape_global": 1.0375,
+          "n": 17
+        },
+        {
+          "demand_profile": "seasonal",
+          "model": "ses",
+          "mae_mean": 1.6459815159981748,
+          "rmse_mean": 2.1990371171019687,
+          "bias_mean": -0.09024453687348694,
+          "wape_mean_of_series": 1.1764077810947033,
+          "wape_global": 0.9327228590656323,
+          "n": 17
+        },
+        {
+          "demand_profile": "stable",
+          "model": "holt",
+          "mae_mean": 2.068550001970574,
+          "rmse_mean": 2.5730983909645087,
+          "bias_mean": -0.23216731502668578,
+          "wape_mean_of_series": 1.1721390515578158,
+          "wape_global": 0.9081439033041545,
+          "n": 9
+        },
+        {
+          "demand_profile": "stable",
+          "model": "moving_average",
+          "mae_mean": 1.9409722222222223,
+          "rmse_mean": 2.4733529057646133,
+          "bias_mean": -0.3611111111111111,
+          "wape_mean_of_series": 1.0989138567410943,
+          "wape_global": 0.8521341463414634,
+          "n": 9
+        },
+        {
+          "demand_profile": "stable",
+          "model": "naive",
+          "mae_mean": 2.25,
+          "rmse_mean": 2.7828905953005183,
+          "bias_mean": 0.6111111111111112,
+          "wape_mean_of_series": 1.4975904660295187,
+          "wape_global": 0.9878048780487805,
+          "n": 9
+        },
+        {
+          "demand_profile": "stable",
+          "model": "ses",
+          "mae_mean": 1.8918180387918808,
+          "rmse_mean": 2.3928161541446777,
+          "bias_mean": -0.2907593531316582,
+          "wape_mean_of_series": 1.094275065498181,
+          "wape_global": 0.8305542609330209,
+          "n": 9
+        }
+      ],
+      "series_distribution_by_center_profile": [
+        {
+          "center_id": "CTR01",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR01",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR01",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR01",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR01",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR02",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR02",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR02",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR02",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR02",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR03",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR03",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR03",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR03",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR03",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR04",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR04",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR04",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR04",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR04",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR05",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR05",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR05",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR05",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR05",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR06",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR06",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR06",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR06",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR06",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR07",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR07",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR07",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR07",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR07",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR08",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR08",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR08",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR08",
+          "demand_profile": "seasonal",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR08",
+          "demand_profile": "stable",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR09",
+          "demand_profile": "growing",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR09",
+          "demand_profile": "intermittent",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR09",
+          "demand_profile": "irregular",
+          "n_series": 2
+        },
+        {
+          "center_id": "CTR09",
+          "demand_profile": "seasonal",
+          "n_series": 1
+        },
+        {
+          "center_id": "CTR09",
+          "demand_profile": "stable",
+          "n_series": 1
+        }
+      ],
+      "week_convention": "Monday-start ISO-style calendar weeks (Mon\u2013Sun). week_start = Monday 00:00. Zero dispensed weeks are kept as explicit zeros.",
+      "selection": "deterministic round-robin stratified sampling by demand_profile then center (each eligible center represented when sample size permits)",
+      "metric_definitions": {
+        "mae_mean": "unweighted mean of per-series MAE",
+        "rmse_mean": "unweighted mean of per-series RMSE",
+        "wape_mean_of_series": "unweighted mean of per-series WAPE",
+        "wape_global": "sum(|error|) / sum(|actual|) pooled over all evaluated test weeks"
+      },
+      "stockout_bias_note": "Dispensed quantity underestimates unconstrained demand when stockouts occur; zero weeks are explicit zeros on the complete Monday-start calendar, not missing rows. n_stockout_weeks counts calendar weeks with at least one stockout event."
+    },
+    "optimization_n_rows": 11,
+    "simulation_scenarios": [
+      "A_baseline",
+      "B_peak_capacity",
+      "C_redistributed_slots"
+    ],
+    "olap": {
+      "reference_checks": {
+        "total_X": 360.0,
+        "total_Y": 195.0,
+        "total_Z": 65.0,
+        "total_A": 185.0,
+        "total_B": 200.0,
+        "total_C": 235.0,
+        "grand_total": 620.0,
+        "january_cells": {
+          "X_A": 120.0,
+          "X_B": 80.0,
+          "X_C": 160.0,
+          "Y_A": 45.0,
+          "Y_B": 90.0,
+          "Y_C": 60.0,
+          "Z_A": 20.0,
+          "Z_B": 30.0,
+          "Z_C": 15.0
+        },
+        "cells_match": true,
+        "expected": {
+          "total_X": 360,
+          "total_Y": 195,
+          "total_Z": 65,
+          "total_A": 185,
+          "total_B": 200,
+          "total_C": 235,
+          "grand_total": 620
+        },
+        "passed": true
+      },
+      "reference_sql_checks": {
+        "passed": true,
+        "totals": {
+          "total_X": 360.0,
+          "total_Y": 195.0,
+          "total_Z": 65.0,
+          "grand_total_january": 620.0,
+          "grand_total_all_periods": 1860.0
+        },
+        "expected": {
+          "total_X": 360.0,
+          "total_Y": 195.0,
+          "total_Z": 65.0,
+          "grand_total_january": 620.0,
+          "grand_total_all_periods": 1860.0
+        },
+        "n_cube_rows": 64,
+        "keys_ok": true
+      },
+      "pandas_verification": {
+        "compared": true,
+        "n_detail_keys_compared": 19593,
+        "n_detail_only_pandas": 0,
+        "n_detail_only_sql": 0,
+        "max_abs_diff_detail": 0.0,
+        "max_abs_diff_medication_totals": 0.0,
+        "n_med_keys_compared": 100
+      },
+      "waiting_weighted_comparison": {
+        "compared": true,
+        "examples": [
+          {
+            "year": 2024,
+            "naive_mean_of_cell_means": 7.8631166243904715,
+            "sql_year_waiting_mean_weighted": 7.88669596484219,
+            "recomputed_weighted_from_detail_totals": 7.88669596484219,
+            "abs_diff_naive_vs_sql_year": 0.023579340451718167,
+            "abs_diff_recomputed_vs_sql_year": 0.0
+          },
+          {
+            "year": 2025,
+            "naive_mean_of_cell_means": 7.960812549290703,
+            "sql_year_waiting_mean_weighted": 8.01634222542658,
+            "recomputed_weighted_from_detail_totals": 8.01634222542658,
+            "abs_diff_naive_vs_sql_year": 0.055529676135877004,
+            "abs_diff_recomputed_vs_sql_year": 0.0
+          }
+        ],
+        "note": "Coarser weighted mean must use sum(minutes)/sum(n); do not average cell means."
+      },
+      "sql_pandas_max_abs_diff_med_totals": 0.0,
+      "n_cube_rows": 23243,
+      "n_slice_rows": 808,
+      "n_dice_rows": 823,
+      "n_rollup_rows": 35,
+      "n_drilldown_rows": 554,
+      "n_grouping_sets_rows": 46,
+      "operations_executed": [
+        "slice",
+        "dice",
+        "rollup",
+        "drilldown_year_quarter_month_day",
+        "pivot",
+        "GROUP BY CUBE (medication_id, center_id, period)",
+        "GROUPING",
+        "GROUPING_ID",
+        "ROLLUP",
+        "GROUPING SETS",
+        "weighted_waiting_mean"
+      ]
+    },
+    "recommendations": 0,
+    "figures": {
+      "font_used": "Times New Roman",
+      "figures": [
+        {
+          "name": "warehouse_star_schema",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/warehouse_star_schema.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/warehouse_star_schema.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/warehouse_star_schema.png"
+          ]
+        },
+        {
+          "name": "hourly_attendance",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/hourly_attendance.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/hourly_attendance.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/hourly_attendance.png"
+          ]
+        },
+        {
+          "name": "waiting_time_distribution",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/waiting_time_distribution.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/waiting_time_distribution.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/waiting_time_distribution.png"
+          ]
+        },
+        {
+          "name": "medication_forecast",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/medication_forecast.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/medication_forecast.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/medication_forecast.png"
+          ]
+        },
+        {
+          "name": "forecasting_model_comparison",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/forecasting_model_comparison.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/forecasting_model_comparison.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/forecasting_model_comparison.png"
+          ]
+        },
+        {
+          "name": "appointment_assignment",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/appointment_assignment.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/appointment_assignment.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/appointment_assignment.png"
+          ]
+        },
+        {
+          "name": "appointment_schedule",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/appointment_schedule.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/appointment_schedule.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/appointment_schedule.png"
+          ]
+        },
+        {
+          "name": "optimization_comparison",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/optimization_comparison.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/optimization_comparison.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/optimization_comparison.png"
+          ]
+        },
+        {
+          "name": "simulation_comparison",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/simulation_comparison.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/simulation_comparison.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/simulation_comparison.png"
+          ]
+        },
+        {
+          "name": "olap_cube",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_cube.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_cube.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_cube.png"
+          ]
+        },
+        {
+          "name": "olap_period_slice",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_period_slice.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_period_slice.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_period_slice.png"
+          ]
+        },
+        {
+          "name": "olap_medication_slice",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_medication_slice.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_medication_slice.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_medication_slice.png"
+          ]
+        },
+        {
+          "name": "olap_center_aggregation",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_center_aggregation.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_center_aggregation.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_center_aggregation.png"
+          ]
+        },
+        {
+          "name": "olap_rollup",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_rollup.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_rollup.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_rollup.png"
+          ]
+        },
+        {
+          "name": "olap_drilldown",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_drilldown.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_drilldown.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/olap_drilldown.png"
+          ]
+        },
+        {
+          "name": "service_attendance_heatmap",
+          "paths": [
+            "/Users/pcco054/healthcare-operations-lab/results/figures/service_attendance_heatmap.svg",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/service_attendance_heatmap.pdf",
+            "/Users/pcco054/healthcare-operations-lab/results/figures/service_attendance_heatmap.png"
+          ]
+        }
+      ]
+    },
+    "powerbi": {
+      "copied_csv": [
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_resource.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_service.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_time.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_center.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_appointment.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_date.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_prescription.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_resource_capacity.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_waiting_time.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_dispensing.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/dim_medication.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_consultation.csv",
+        "/Users/pcco054/healthcare-operations-lab/results/powerbi/fact_inventory_movement.csv"
+      ],
+      "destination": "/Users/pcco054/healthcare-operations-lab/results/powerbi",
+      "n_files": 13
+    },
+    "invalid_fixture_validation": {
+      "n_checks": 14,
+      "n_passed": 5,
+      "n_failed": 9,
+      "n_anomalies": 9,
+      "critical_failed": [
+        {
+          "name": "consultation_chronology",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "timeline violations"
+        },
+        {
+          "name": "no_consult_for_cancelled_or_noshow",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "cancelled/no-show appointments linked to consultations"
+        },
+        {
+          "name": "dispensed_le_requested",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "dispensed quantity exceeds requested quantity"
+        }
+      ],
+      "critical_ok": false,
+      "checks": [
+        {
+          "name": "unique_appointments.appointment_id",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "1 duplicate identifiers"
+        },
+        {
+          "name": "unique_consultations.consultation_id",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "1 duplicate identifiers"
+        },
+        {
+          "name": "unique_dispensing.dispensing_id",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "1 duplicate identifiers"
+        },
+        {
+          "name": "nonneg_consultations.duration_minutes",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "negative values"
+        },
+        {
+          "name": "nonneg_dispensing.qty_dispensed",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "negative values"
+        },
+        {
+          "name": "nonneg_dispensing.qty_requested",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "negative values"
+        },
+        {
+          "name": "consultation_chronology",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "timeline violations"
+        },
+        {
+          "name": "no_consult_for_cancelled_or_noshow",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "cancelled/no-show appointments linked to consultations"
+        },
+        {
+          "name": "honored_appointments_exist",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "0 honored appointments; 0 linked"
+        },
+        {
+          "name": "appointment_resource_overlap",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "overlapping appointments on the same resource"
+        },
+        {
+          "name": "resource_consultation_overlap",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "overlapping consultations on the same resource"
+        },
+        {
+          "name": "patient_consultation_overlap",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "overlapping consultations for the same patient"
+        },
+        {
+          "name": "dispensed_le_requested",
+          "passed": false,
+          "n_anomalies": 1,
+          "details": "dispensed quantity exceeds requested quantity"
+        },
+        {
+          "name": "dispensing_stock_feasibility",
+          "passed": true,
+          "n_anomalies": 0,
+          "details": "dispensing exceeds stock_before or stock_after inconsistent"
+        }
+      ]
+    }
+  }
+}
