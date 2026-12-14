@@ -1,0 +1,7 @@
+{
+  "name": "Healthcare Lab Academic",
+  "dataColors": ["#1f4e79", "#c65911", "#548235", "#c00000", "#7030a0", "#595959"],
+  "background": "#FFFFFF",
+  "foreground": "#000000",
+  "tableAccent": "#1f4e79"
+}
