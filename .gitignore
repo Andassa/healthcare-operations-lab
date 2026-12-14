@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# uv / tooling
+.uv/
+uv-cache/
+
+# Secrets and local overrides
+.env
+.env.*
+!.env.example
+*.pem
+secrets/
+local.properties
+
+# Local agent guidance (not published)
+AGENTS.md
+
+# Full synthetic datasets (regenerable with run-all --profile full)
+data/synthetic/*.parquet
+data/synthetic/*.csv
+data/synthetic/*.json
+data/synthetic/*.duckdb
+!data/synthetic/.gitkeep
+# Keep review samples and negative fixtures
+!data/fixtures/**
+!data/sample_for_review/**
+
+# Local DuckDB warehouse and full Power BI fact dumps (regenerable)
+results/warehouse/
+results/powerbi/
+*.duckdb
+*.duckdb.wal
+
+# Keep committed scientific artefacts
+# results/tables/, results/figures/, results/metrics/, results/powerbi_sample/, results/review_logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local caches
+.matplotlib_cache/
+
+# Review packaging / local archives
+.review_stage/
+.review_stage_v2/
+.review_stage_v3/
+healthcare-operations-lab-review*.zip
+*.zip

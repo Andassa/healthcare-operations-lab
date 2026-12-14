@@ -1,0 +1,75 @@
+[project]
+name = "healthcare-operations-lab"
+seed = 42
+profile = "full"
+timezone = "Indian/Antananarivo"
+
+[paths]
+data_dir = "data/synthetic"
+fixtures_dir = "data/fixtures"
+warehouse_dir = "results/warehouse"
+results_dir = "results"
+powerbi_export_dir = "results/powerbi"
+
+[period]
+start_date = "2024-01-01"
+end_date = "2025-12-28"
+
+[volumes]
+n_centers = 9
+n_patients = 10000
+n_medications = 100
+n_resources_per_center = 6
+target_consultations = 50000
+target_appointments = 20000
+target_prescription_lines = 100000
+history_weeks = 104
+
+[generation]
+appointment_honor_rate = 0.82
+appointment_cancel_rate = 0.10
+walk_in_share = 0.35
+stockout_medication_share = 0.08
+weekend_activity_factor = 0.15
+
+[forecasting]
+train_ratio = 0.70
+validation_ratio = 0.15
+test_ratio = 0.15
+moving_average_window = 4
+ses_alpha = 0.3
+holt_alpha = 0.3
+holt_beta = 0.1
+safety_stock_z = 1.65
+lead_time_weeks = 2
+horizon_weeks = 8
+
+[optimization]
+n_demands_small = 4
+n_slots_small = 4
+n_demands_medium = 40
+n_slots_medium = 48
+n_demands_large = 120
+n_slots_large = 160
+solver_time_limit_seconds = 30
+
+[simulation]
+replications_quick = 5
+replications_full = 30
+day_open_hour = 8
+day_close_hour = 17
+base_arrival_rate_per_hour = 6.0
+mean_service_minutes = 18.0
+mean_registration_minutes = 4.0
+common_random_numbers = true
+
+[recommendations]
+waiting_p95_threshold_minutes = 45.0
+waiting_mean_threshold_minutes = 25.0
+stockout_risk_days = 14
+appointment_concentration_threshold = 0.35
+
+[reporting]
+figure_dpi = 200
+figure_format = ["svg", "pdf", "png"]
+font_family = "Times New Roman"
